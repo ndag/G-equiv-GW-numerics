@@ -70,3 +70,20 @@ claiming that a matching seed proves an identical optimum.
 Recomputation uses a new directory and does not update the distributed data.
 Keep any future numerical revision as a distinct commit and tag, with new hashes
 and a new verification report. Retain the snapshot cited by a submitted paper.
+
+## Paper outputs and builders
+
+| Manuscript result | Generated file in `runs/paper/` | Main builder and saved input |
+|---|---|---|
+| Figure 4: sampled curves | `figures/planar-c2-samples.png` | `figures/planar-c2/make_samples.py`; `dataset.npz` |
+| Figure 5: three actions | `figures/planar-c2-actions.png` | `figures/planar-c2/make_figure.py`; `dataset.npz` |
+| Figure 6: comparison matrices | `figures/planar-c2-distance-matrices.png` | `figures/planar-c2/make_results.py`; `lower-bound-distance-matrices.npz` |
+| Figure 7: classical MDS | `figures/planar-c2-mds.png` | `make_results.py`; same matrices |
+| Figure 8: dendrograms | `figures/planar-c2-dendrograms.png` | `make_results.py`; same matrices |
+| Table 1: classification and ratios | `table-1.csv`, `table-1.tex` | `experiments/planar-c2/export_paper_table.py`; same matrices and `objects.csv` |
+| Extra diagnostic panel, not a manuscript figure | `figures/planar-c2-results.png` | `make_results.py`; saved results and matrices |
+
+All saved numerical inputs in this table are under
+`experiments/planar-c2/output/`. Figure numbers refer to the current manuscript;
+filenames identify the results if the manuscript is renumbered.
+
