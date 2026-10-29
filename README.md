@@ -6,16 +6,16 @@ Code and data for **The G-Equivariant Gromov-Wasserstein distance**, by
 The experiment compares twenty planar curves, each equipped with three
 specified $C_2$-actions. The resulting sixty spaces give 1,770 pairwise
 comparisons. This repository includes the synthetic data, numerical results,
-and scripts for producing Table 1 and Figures 4–8 of the manuscript.
+and scripts for Table 1 and Figures 4–8 of the manuscript.
 
 **Status:** private while the manuscript is in preparation.
 
-[Getting started](#getting-started) · [Running the experiment](#running-the-experiment) · [Paper results](#paper-results) · [Data and code](#data-and-code)
+[Getting started](#getting-started) · [Running the experiment](#running-the-experiment) · [Paper results](#paper-results) · [Code layout](#code-layout)
 
 ## Getting started
 
-Use **Python 3.14.4**, the version used for the verified run. The package
-versions are fixed in [requirements-lock.txt](requirements-lock.txt).
+Use **Python 3.14.4**, the version used for the reference run. Dependencies are
+fixed in [requirements-lock.txt](requirements-lock.txt).
 
 With access to this private repository, run:
 
@@ -32,7 +32,7 @@ and recompute Table 1. It writes:
 
 ```text
 runs/paper/
-├── figures/       # Five manuscript figures and one extra diagnostic panel
+├── figures/       # Five manuscript figures and one additional summary panel
 ├── table-1.csv    # Classification accuracies and median ratios
 └── table-1.tex    # The same table as a LaTeX fragment
 ```
@@ -51,19 +51,17 @@ To generate the data and recompute all 1,770 pairs:
 .venv/bin/python reproduce.py --recompute runs/fresh --output-dir runs/fresh-paper
 ```
 
-The new numerical results go in `runs/fresh/output/`; the figures and table go
-in `runs/fresh-paper/`. Choose a fresh `--recompute` directory. The included
-snapshot is preserved.
+The numerical results go in `runs/fresh/output/`; the figures and table go in
+`runs/fresh-paper/`. Choose a fresh `--recompute` directory. The included data
+are preserved.
 
-Numerical computation took about 80 seconds on the tested Mac arm64 system.
+The reference numerical run took about 80 seconds on a Mac arm64 system.
 Installation and figure generation take additional time, and runtime varies
-across machines. The experiment uses the CPU; no GPU or dataset download is
-needed.
+across machines. No GPU or dataset download is needed.
 
 ## Paper results
 
-After the default reproduction command, the following files are in
-`runs/paper/`:
+After the default command, these files are in `runs/paper/`:
 
 | Paper result | Output file |
 |---|---|
@@ -75,28 +73,30 @@ After the default reproduction command, the following files are in
 | Table 1: classification accuracies and ratios | `table-1.csv`, `table-1.tex` |
 
 An additional summary panel is saved as `figures/planar-c2-results.png`.
-The [reproduction guide](REPRODUCING.md#paper-outputs-and-builders) identifies
-the builders and input files for each result.
+The [reproduction guide](docs/reproducing.md#paper-outputs-and-builders)
+identifies the builders and inputs for each result.
 
-## Data and code
-
-Each curve has 24 uniformly weighted points. The three actions are reflections
-about the two coordinate axes and central symmetry. Coordinates, distance
-matrices, action permutations, and saved results are included under
-`experiments/planar-c2/output/`.
+## Code layout
 
 ```text
-reproduce.py              # Main command for reproducing the paper results
-experiments/planar-c2/     # Solvers, data generation, saved results, and tests
-figures/planar-c2/         # Figure builders and reference figures
+planar_c2/            # Experiment, solvers, statistics, and plotting code
+  plotting/          # Figure builders
+tests/                # Unit and integration tests
+data/planar-c2/       # Saved numerical inputs and results
+figures/planar-c2/    # Reference images
+docs/                 # Reproduction details and validation records
+runs/                 # New results; excluded from Git
+reproduce.py          # Main command
+requirements-lock.txt
 ```
 
-See the [data descriptions](REPRODUCING.md#distributed-numerical-snapshot) for
-the contents of each saved file and the [experiment README](experiments/planar-c2/README.md)
-for solver settings and individual driver commands.
+Each curve has 24 uniformly weighted points. Its three actions are reflections
+about the coordinate axes and central symmetry. See the
+[data descriptions](docs/reproducing.md#distributed-numerical-snapshot) and
+[code guide](docs/code.md) for file contents and module responsibilities.
 
 The computed GW values are feasible upper bounds from nonconvex optimization.
-Reproducing these results does not establish global optimality.
+Reproducing them does not establish global optimality.
 
 ## Checking the code
 
@@ -104,18 +104,18 @@ Reproducing these results does not establish global optimality.
 .venv/bin/python reproduce.py --check
 ```
 
-This runs the solver controls and the 49 unit and integration tests. The
-[verification record](VERIFICATION.json) also documents the complete fresh
-run: all 23 scientific arrays, Table 1, and six figure pixel arrays matched the
-saved results in the recorded environment. Expected values and comparison
-tolerances are described in [REPRODUCING.md](REPRODUCING.md).
+This validates the saved data, runs small solver controls, and runs the test
+suite. [Validation](docs/validation.md) records the completed checks.
+[Reproduction details](docs/reproducing.md) give expected values and comparison
+tolerances.
 
 ## Version and citation
 
-The numerical snapshot is fixed at [v1.0.1](https://github.com/tnghianguyen/g-equivariant-gw-experiments/tree/v1.0.1).
-Its provenance is recorded in [PUBLICATION.json](PUBLICATION.json), and
-[CITATION.cff](CITATION.cff) contains the citation metadata. Documentation on
-`main` may be updated while the tagged snapshot remains unchanged.
+The original package is preserved at
+[v1.0.1](https://github.com/tnghianguyen/g-equivariant-gw-experiments/tree/v1.0.1).
+The code on `main` uses the layout above; the numerical data are unchanged.
+Source hashes inside saved results identify the original run and are retained.
 
-[RELEASE.md](RELEASE.md) records the snapshot notes and the decisions remaining
-before public release.
+[CITATION.cff](CITATION.cff) contains citation metadata. The
+[provenance record](docs/provenance-v1.0.1.json) and
+[release notes](docs/releases.md) describe the frozen package.

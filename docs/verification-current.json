@@ -1,0 +1,123 @@
+{
+  "date": "2026-10-29",
+  "baseline_tag": "v1.0.1",
+  "private_repository": true,
+  "python": "3.14.4",
+  "working_directory": "unrelated temporary directory",
+  "relocated_path_has_spaces": true,
+  "tests": 50,
+  "snapshot_unchanged": true,
+  "scientific_arrays": {
+    "dataset.npz:points": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "dataset.npz:distances": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "dataset.npz:actions": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "dataset.npz:action_order": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "dataset.npz:object_ids": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "dataset.npz:base_ids": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "dataset.npz:curve_families": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "dataset.npz:object_actions": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "distance-matrices.npz:ordinary_gw": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "distance-matrices.npz:c2_gw": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "lower-bound-distance-matrices.npz:ordinary_gw": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "lower-bound-distance-matrices.npz:flb_g": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "lower-bound-distance-matrices.npz:slb_g": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "lower-bound-distance-matrices.npz:tlb_g": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "lower-bound-distance-matrices.npz:slb_g2": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "lower-bound-distance-matrices.npz:tlb_g2": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "lower-bound-distance-matrices.npz:c2_gw": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "couplings.npz:pair_indices": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "couplings.npz:raw_couplings": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "couplings.npz:source_actions": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "couplings.npz:target_actions": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "couplings.npz:objective": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "couplings.npz:fw_gap": {
+      "exact_match": true,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "figure_pixels": {
+    "planar-c2-actions.png": "exact match for saved and recomputed inputs",
+    "planar-c2-dendrograms.png": "exact match for saved and recomputed inputs",
+    "planar-c2-distance-matrices.png": "exact match for saved and recomputed inputs",
+    "planar-c2-mds.png": "exact match for saved and recomputed inputs",
+    "planar-c2-results.png": "exact match for saved and recomputed inputs",
+    "planar-c2-samples.png": "exact match for saved and recomputed inputs"
+  },
+  "table_files": {
+    "table-1.csv": "byte-identical",
+    "table-1.tex": "byte-identical"
+  },
+  "classification_predictions": "byte-identical",
+  "fresh_pair_count": 1770,
+  "fresh_computation_seconds": 78.28404841606971,
+  "source_hashes_recorded": 18,
+  "source_comparison": "Validated sources and tests match the final working tree exactly.",
+  "historical_snapshot_byte_comparison": "Ten scientific artifacts and six reference images match pre-refactor HEAD byte for byte.",
+  "environment": "Reused the independently verified pinned Python environment described in verification-v1.0.1.json."
+}
