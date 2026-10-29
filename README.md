@@ -1,6 +1,6 @@
-# G-Equivariant Gromov-Wasserstein experiments
+# The G-Equivariant Gromov-Wasserstein distance
 
-Code and data for **The G-Equivariant Gromov-Wasserstein distance**, by
+Numerical code and data accompanying the paper by
 **Facundo Mémoli, Tom Needham, and Trung Nghia Nguyen**.
 
 The experiment compares twenty planar curves, each equipped with three
@@ -20,8 +20,8 @@ fixed in [requirements-lock.txt](requirements-lock.txt).
 With access to this private repository, run:
 
 ```sh
-git clone https://github.com/tnghianguyen/g-equivariant-gw-experiments.git
-cd g-equivariant-gw-experiments
+git clone https://github.com/tnghianguyen/g-equiv-gw-numerics.git
+cd g-equiv-gw-numerics
 python3.14 -m venv .venv
 .venv/bin/python -m pip install -r requirements-lock.txt
 .venv/bin/python reproduce.py
@@ -112,7 +112,7 @@ tolerances.
 ## Version and citation
 
 The original package is preserved at
-[v1.0.1](https://github.com/tnghianguyen/g-equivariant-gw-experiments/tree/v1.0.1).
+[v1.0.1](https://github.com/tnghianguyen/g-equiv-gw-numerics/tree/v1.0.1).
 The code on `main` uses the layout above; the numerical data are unchanged.
 Source hashes inside saved results identify the original run and are retained.
 

@@ -2,6 +2,9 @@
 
 ## Development after v1.0.1
 
+The repository was renamed to `g-equiv-gw-numerics` on 29 October 2026.
+Existing commits and version tags are unchanged.
+
 The implementation now lives in `planar_c2/`, with tests, saved data, reference
 figures, and documentation in separate directories. Unused experiment drivers
 and duplicate plotting/report code were removed. The reproduction commands

@@ -120,7 +120,7 @@ random seed as proof of an identical optimum.
 
 ## Versions
 
-The original [v1.0.1 package](https://github.com/tnghianguyen/g-equivariant-gw-experiments/tree/v1.0.1)
+The original [v1.0.1 package](https://github.com/tnghianguyen/g-equiv-gw-numerics/tree/v1.0.1)
 retains its original paths and files. Its
 [verification record](verification-v1.0.1.json) describes that version. Current
 validation is recorded separately. The data under `data/planar-c2/` are the same
