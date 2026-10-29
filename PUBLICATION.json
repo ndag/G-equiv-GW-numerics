@@ -1,0 +1,24 @@
+{
+  "version": "v1.0.0",
+  "source_manuscript_commit": "3c3702bb31e99628c98a862c2d3a026fde88cef7",
+  "experiment": "planar-c2",
+  "formulation": "averaged_cost",
+  "optimization_domain": "all_couplings",
+  "final_averaging": false,
+  "publication_preparation": {
+    "metadata_changes": {
+      "experiments/planar-c2/output/certification-results.json": [
+        "inputs.matrix_file",
+        "inputs.manifest_file"
+      ]
+    },
+    "numerical_values_changed": false,
+    "historical_archive_included": false,
+    "manuscript_or_private_reviews_included": false,
+    "source_changes": {
+      "experiments/planar-c2/certify_saved_run.py": "Record input filenames relative to the certification output directory."
+    }
+  },
+  "repository_url": "https://github.com/tnghianguyen/g-equivariant-gw-experiments",
+  "version_url": "https://github.com/tnghianguyen/g-equivariant-gw-experiments/tree/v1.0.0"
+}

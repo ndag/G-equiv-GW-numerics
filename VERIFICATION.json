@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-29",
+  "python": "3.14.4",
+  "dependencies": {
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "matplotlib": "3.11.1",
+    "pytest": "9.1.1",
+    "Pillow": "12.3.0"
+  },
+  "tests": {
+    "passed": 49,
+    "failed": 0
+  },
+  "smoke_check": "passed",
+  "saved_artifact_hashes": "10 validated",
+  "working_directory_check": "Reproduction invoked from an unrelated temporary working directory; the figure output directory contains spaces.",
+  "figures": {
+    "planar-c2-actions.png": "identical pixel arrays",
+    "planar-c2-dendrograms.png": "identical pixel arrays",
+    "planar-c2-distance-matrices.png": "identical pixel arrays",
+    "planar-c2-mds.png": "identical pixel arrays",
+    "planar-c2-results.png": "identical pixel arrays",
+    "planar-c2-samples.png": "identical pixel arrays"
+  },
+  "saved_npz_arrays_unchanged": true,
+  "certification_numerical_content_unchanged": true,
+  "full_all_pairs_rerun_performed_for_this_release": false
+}

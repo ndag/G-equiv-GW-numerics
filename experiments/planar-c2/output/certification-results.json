@@ -1,0 +1,171 @@
+{
+  "certificate": {
+    "lower_L": "exact TLB_2^{C2^2} (saved key: tlb_g2)",
+    "unknown": "globally minimized d_{GW,2}^{C2}",
+    "upper_U": "raw all-couplings averaged-cost value from multistart nonconvex optimization (saved key: c2_gw)",
+    "formulation": "averaged_cost",
+    "optimization_domain": "all_couplings",
+    "final_averaging": false,
+    "pairwise_statement": "L_ij <= d_{GW,2}^{C2}(X_i,X_j) <= U_ij",
+    "decision_rule": "A predicted class c is certified when its upper class score is strictly below every competing lower class score."
+  },
+  "inputs": {
+    "number_of_spaces": 60,
+    "matrix_file": "lower-bound-distance-matrices.npz",
+    "matrix_file_sha256": "6d249ebee19c381a173a68db1893702d41f96c78f1c7dcfb2141e4ff625441e4",
+    "manifest_file": "objects.csv",
+    "manifest_file_sha256": "36ba14924e87c62d71a8f0643d471b1808c9308a08564dd61138f4ebee49e0df"
+  },
+  "pairwise_brackets": {
+    "unordered_off_diagonal_pair_count": 1770,
+    "tolerance": 1e-10,
+    "lower_bound_violation_count": 0,
+    "maximum_L_minus_U": 7.248281835847692e-14,
+    "all_pairs": {
+      "pair_count": 1770,
+      "globally_optimal_value_certified_count": 137,
+      "absolute_gap_U_minus_L": {
+        "minimum": -7.248281835847692e-14,
+        "median": 0.010286439957726459,
+        "mean": 0.009931943797286595,
+        "maximum": 0.03424906689752357
+      },
+      "ratio_L_over_U": {
+        "minimum": 0.017822940604673935,
+        "median": 0.8848357962717373,
+        "mean": 0.8918195484188939,
+        "maximum": 1.0000000000141296
+      },
+      "relative_interval_width_(U-L)/U": {
+        "minimum": -1.4129535945465583e-11,
+        "median": 0.11516420372826275,
+        "mean": 0.10818045158110612,
+        "maximum": 0.9821770593953261
+      },
+      "fraction_relative_width_at_most_0.05": 0.39322033898305087,
+      "fraction_relative_width_at_most_0.10": 0.4689265536723164
+    },
+    "same_action_pairs": {
+      "pair_count": 570,
+      "globally_optimal_value_certified_count": 107,
+      "absolute_gap_U_minus_L": {
+        "minimum": -7.248281835847692e-14,
+        "median": 0.00035571621917697416,
+        "mean": 0.0027363350956697793,
+        "maximum": 0.02467795450197162
+      },
+      "ratio_L_over_U": {
+        "minimum": 0.017822940604673935,
+        "median": 0.9903010357713123,
+        "mean": 0.9445279877076557,
+        "maximum": 1.0000000000141296
+      },
+      "relative_interval_width_(U-L)/U": {
+        "minimum": -1.4129535945465583e-11,
+        "median": 0.00969896422868768,
+        "mean": 0.055472012292344226,
+        "maximum": 0.9821770593953261
+      },
+      "fraction_relative_width_at_most_0.05": 0.7526315789473684,
+      "fraction_relative_width_at_most_0.10": 0.8315789473684211
+    },
+    "different_action_pairs": {
+      "pair_count": 1200,
+      "globally_optimal_value_certified_count": 30,
+      "absolute_gap_U_minus_L": {
+        "minimum": -6.702971511174383e-15,
+        "median": 0.015737417067885076,
+        "mean": 0.013349857930554586,
+        "maximum": 0.03424906689752357
+      },
+      "ratio_L_over_U": {
+        "minimum": 0.6407335093527794,
+        "median": 0.860095304266346,
+        "mean": 0.866783039756732,
+        "maximum": 1.0000000000000984
+      },
+      "relative_interval_width_(U-L)/U": {
+        "minimum": -9.835630198156255e-14,
+        "median": 0.13990469573365405,
+        "mean": 0.133216960243268,
+        "maximum": 0.35926649064722055
+      },
+      "fraction_relative_width_at_most_0.05": 0.2225,
+      "fraction_relative_width_at_most_0.10": 0.2966666666666667
+    }
+  },
+  "classification_certificates": {
+    "base_excluded": {
+      "genuine_1_nearest_neighbour": {
+        "neighbors_per_class": 1,
+        "query_count": 60,
+        "upper_score_classifier_accuracy": 1.0,
+        "lower_score_classifier_accuracy": 1.0,
+        "interval_certified_prediction_count": 60,
+        "interval_certified_correct_count": 60,
+        "interval_certified_correct_fraction_of_all_queries": 1.0,
+        "uncertified_query_count": 0,
+        "certified_incorrect_count": 0,
+        "certificate_margin": {
+          "minimum": 0.021285223739146993,
+          "median": 0.05233645064892526,
+          "mean": 0.049014386090182084,
+          "maximum": 0.07228962708981085
+        }
+      },
+      "saved_3_nearest_per_class_mean": {
+        "neighbors_per_class": 3,
+        "query_count": 60,
+        "upper_score_classifier_accuracy": 1.0,
+        "lower_score_classifier_accuracy": 1.0,
+        "interval_certified_prediction_count": 60,
+        "interval_certified_correct_count": 60,
+        "interval_certified_correct_fraction_of_all_queries": 1.0,
+        "uncertified_query_count": 0,
+        "certified_incorrect_count": 0,
+        "certificate_margin": {
+          "minimum": 0.02098750078160692,
+          "median": 0.050459644984787375,
+          "mean": 0.047017596817538004,
+          "maximum": 0.07046279907496594
+        }
+      }
+    },
+    "held_out_family": {
+      "genuine_1_nearest_neighbour": {
+        "neighbors_per_class": 1,
+        "query_count": 60,
+        "upper_score_classifier_accuracy": 1.0,
+        "lower_score_classifier_accuracy": 1.0,
+        "interval_certified_prediction_count": 60,
+        "interval_certified_correct_count": 60,
+        "interval_certified_correct_fraction_of_all_queries": 1.0,
+        "uncertified_query_count": 0,
+        "certified_incorrect_count": 0,
+        "certificate_margin": {
+          "minimum": 0.012460039312320939,
+          "median": 0.0404260457252482,
+          "mean": 0.036778424418690434,
+          "maximum": 0.05661900078678076
+        }
+      },
+      "saved_3_nearest_per_class_mean": {
+        "neighbors_per_class": 3,
+        "query_count": 60,
+        "upper_score_classifier_accuracy": 1.0,
+        "lower_score_classifier_accuracy": 1.0,
+        "interval_certified_prediction_count": 60,
+        "interval_certified_correct_count": 60,
+        "interval_certified_correct_fraction_of_all_queries": 1.0,
+        "uncertified_query_count": 0,
+        "certified_incorrect_count": 0,
+        "certificate_margin": {
+          "minimum": 0.012112678790617913,
+          "median": 0.03925627826326578,
+          "mean": 0.03571942434291038,
+          "maximum": 0.053859544935587485
+        }
+      }
+    }
+  }
+}

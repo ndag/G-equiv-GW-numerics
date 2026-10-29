@@ -1,0 +1,6 @@
+# Versions recorded in the original experiment environment (Python 3.14.4).
+numpy==2.5.2
+scipy==1.18.0
+matplotlib==3.11.1
+pytest==9.1.1
+Pillow==12.3.0

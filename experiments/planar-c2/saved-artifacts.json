@@ -1,0 +1,49 @@
+{
+  "algorithm": "SHA256",
+  "description": "Canonical planar C2 run: Haar-averaged cost optimized over all ordinary uniform couplings; raw output plans are retained.",
+  "formulation": "averaged_cost",
+  "optimization_domain": "all_couplings",
+  "final_averaging": false,
+  "files": {
+    "output/objects.csv": {
+      "size_bytes": 5129,
+      "sha256": "36ba14924e87c62d71a8f0643d471b1808c9308a08564dd61138f4ebee49e0df"
+    },
+    "output/dataset.npz": {
+      "size_bytes": 34149,
+      "sha256": "d25fa1a8bdc2eaf3b9d2ce48e0048bbb25a5d99496cbc4e6034d1d736d285638"
+    },
+    "output/distance-matrices.npz": {
+      "size_bytes": 16786,
+      "sha256": "261d8e7015a68e998f6f3a7d451a1e6466bedd08e17dee63d2f08d097c824dec"
+    },
+    "output/lower-bound-distance-matrices.npz": {
+      "size_bytes": 59622,
+      "sha256": "6d249ebee19c381a173a68db1893702d41f96c78f1c7dcfb2141e4ff625441e4"
+    },
+    "output/results.json": {
+      "size_bytes": 26484,
+      "sha256": "304cdf3bcd6a0e98edbf998262e341fed9f504b5f6d6a7f4b02b337b91f51041"
+    },
+    "output/couplings.npz": {
+      "size_bytes": 134915,
+      "sha256": "44a0f5d15c5fb114a8df255dc0bc73e8bf2aa3361c6ffb83e7c77b58b4d5bcf3"
+    },
+    "output/pair-results.csv": {
+      "size_bytes": 360903,
+      "sha256": "9b87f4883f5312cd1c9b6052df7ca527ea6c5f638f5355f4dd5e2017bb6ea6af"
+    },
+    "output/classification-predictions.csv": {
+      "size_bytes": 10639,
+      "sha256": "b142916908b0e20936865e074d877380b9004a26ff6294bf44fa865b73d93569"
+    },
+    "output/certification-results.json": {
+      "size_bytes": 6322,
+      "sha256": "7ad9d22b9c1a8e66c1cb08affba2ce9e50b07c1d7b2a0d38dce44e267e3b94e8"
+    },
+    "output/CERTIFICATION_REPORT.md": {
+      "size_bytes": 2452,
+      "sha256": "8b64b95cd4f422fb630fe3c214ad5ef05b9ba5aeb8adf6317689df903aabe8d8"
+    }
+  }
+}
