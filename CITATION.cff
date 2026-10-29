@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the exact version of this reproduction package that you used. This is a private prepublication snapshot."
+type: software
+title: "Reproducibility package for The G-Equivariant Gromov-Wasserstein distance"
+version: "v1.0.1"
+authors:
+  - family-names: "Mémoli"
+    given-names: "Facundo"
+  - family-names: "Needham"
+    given-names: "Tom"
+  - family-names: "Nguyen"
+    given-names: "Trung Nghia"
+repository-code: "https://github.com/tnghianguyen/g-equivariant-gw-experiments"
+url: "https://github.com/tnghianguyen/g-equivariant-gw-experiments/tree/v1.0.1"
+abstract: "Code, synthetic data, saved numerical results, and scripts for reproducing the planar C2 experiments in the accompanying manuscript."
+keywords:
+  - Gromov-Wasserstein distance
+  - equivariant optimal transport
+  - reproducible computation

@@ -1,5 +1,5 @@
 {
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "source_manuscript_commit": "3c3702bb31e99628c98a862c2d3a026fde88cef7",
   "experiment": "planar-c2",
   "formulation": "averaged_cost",
@@ -16,9 +16,23 @@
     "historical_archive_included": false,
     "manuscript_or_private_reviews_included": false,
     "source_changes": {
-      "experiments/planar-c2/certify_saved_run.py": "Record input filenames relative to the certification output directory."
+      "experiments/planar-c2/certify_saved_run.py": "Record input filenames relative to the certification output directory.",
+      "reproduce.py": "Add root-level saved-result/full-run/check command.",
+      "experiments/planar-c2/export_paper_table.py": "Recompute Table 1 from matrices, validate summaries, and export CSV/TeX."
     }
   },
   "repository_url": "https://github.com/tnghianguyen/g-equivariant-gw-experiments",
-  "version_url": "https://github.com/tnghianguyen/g-equivariant-gw-experiments/tree/v1.0.0"
+  "version_url": "https://github.com/tnghianguyen/g-equivariant-gw-experiments/tree/v1.0.1",
+  "access": "private",
+  "stage": "prepublication",
+  "public_release_authorized": false,
+  "doi": null,
+  "distribution_license": null,
+  "citation_file": "CITATION.cff",
+  "paper_title": "The G-Equivariant Gromov-Wasserstein distance",
+  "paper_authors": [
+    "Facundo Mémoli",
+    "Tom Needham",
+    "Trung Nghia Nguyen"
+  ]
 }

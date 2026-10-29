@@ -1,0 +1,60 @@
+Reproduction package: The G-Equivariant Gromov-Wasserstein distance
+Private prepublication snapshot v1.0.1
+
+Start with README.md. Run reproduce.py to regenerate the paper results.
+REPRODUCING.md describes the inputs and expected results.
+PUBLICATION.json and VERIFICATION.json record provenance and checks.
+
+Files:
+.gitignore
+CITATION.cff
+CONTENTS.txt
+PUBLICATION.json
+README.md
+RELEASE.md
+REPRODUCING.md
+SHA256SUMS
+VERIFICATION.json
+experiments/planar-c2/.gitignore
+experiments/planar-c2/.python-version
+experiments/planar-c2/README.md
+experiments/planar-c2/VALIDATION.md
+experiments/planar-c2/averaged_cost_experiment.py
+experiments/planar-c2/averaged_cost_solver.py
+experiments/planar-c2/c2_action_shapes.py
+experiments/planar-c2/certify_saved_run.py
+experiments/planar-c2/exact_scalar_bounds.py
+experiments/planar-c2/export_paper_table.py
+experiments/planar-c2/lower_bound_experiment.py
+experiments/planar-c2/lower_bounds.py
+experiments/planar-c2/output/CERTIFICATION_REPORT.md
+experiments/planar-c2/output/certification-results.json
+experiments/planar-c2/output/classification-predictions.csv
+experiments/planar-c2/output/couplings.npz
+experiments/planar-c2/output/dataset.npz
+experiments/planar-c2/output/distance-matrices.npz
+experiments/planar-c2/output/lower-bound-distance-matrices.npz
+experiments/planar-c2/output/objects.csv
+experiments/planar-c2/output/pair-results.csv
+experiments/planar-c2/output/results.json
+experiments/planar-c2/planar_curve_experiment.py
+experiments/planar-c2/reproduce.py
+experiments/planar-c2/requirements.txt
+experiments/planar-c2/saved-artifacts.json
+experiments/planar-c2/test_averaged_cost_pipeline.py
+experiments/planar-c2/test_averaged_cost_solver.py
+experiments/planar-c2/test_certify_saved_run.py
+experiments/planar-c2/test_exact_scalar_bounds.py
+experiments/planar-c2/test_lower_bounds.py
+experiments/planar-c2/test_planar_curve_experiment.py
+figures/planar-c2/make_figure.py
+figures/planar-c2/make_results.py
+figures/planar-c2/make_samples.py
+figures/planar-c2/planar-c2-actions.png
+figures/planar-c2/planar-c2-dendrograms.png
+figures/planar-c2/planar-c2-distance-matrices.png
+figures/planar-c2/planar-c2-mds.png
+figures/planar-c2/planar-c2-results.png
+figures/planar-c2/planar-c2-samples.png
+reproduce.py
+requirements-lock.txt
