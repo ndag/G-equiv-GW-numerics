@@ -76,7 +76,7 @@ and a new verification report. Retain the snapshot cited by a submitted paper.
 | Manuscript result | Generated file in `runs/paper/` | Main builder and saved input |
 |---|---|---|
 | Figure 4: sampled curves | `figures/planar-c2-samples.png` | `figures/planar-c2/make_samples.py`; `dataset.npz` |
-| Figure 5: three actions | `figures/planar-c2-actions.png` | `figures/planar-c2/make_figure.py`; `dataset.npz` |
+| Figure 5: three actions | `figures/planar-c2-actions.png` | `figures/planar-c2/make_figure.py`; saved configuration in `results.json`, records in `objects.csv`, and the data generator |
 | Figure 6: comparison matrices | `figures/planar-c2-distance-matrices.png` | `figures/planar-c2/make_results.py`; `lower-bound-distance-matrices.npz` |
 | Figure 7: classical MDS | `figures/planar-c2-mds.png` | `make_results.py`; same matrices |
 | Figure 8: dendrograms | `figures/planar-c2-dendrograms.png` | `make_results.py`; same matrices |
@@ -84,6 +84,10 @@ and a new verification report. Retain the snapshot cited by a submitted paper.
 | Extra diagnostic panel, not a manuscript figure | `figures/planar-c2-results.png` | `make_results.py`; saved results and matrices |
 
 All saved numerical inputs in this table are under
-`experiments/planar-c2/output/`. Figure numbers refer to the current manuscript;
+`experiments/planar-c2/output/`. The comparison figures and Table 1 use both
+`distance-matrices.npz` and `lower-bound-distance-matrices.npz`, together with
+`objects.csv` and `results.json` for labels, configuration, and validation.
+Figure 5 regenerates its curve from the saved configuration using
+`planar_curve_experiment.py`. Figure numbers refer to the current manuscript;
 filenames identify the results if the manuscript is renumbered.
 
