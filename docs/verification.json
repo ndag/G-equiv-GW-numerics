@@ -116,9 +116,17 @@
   "fresh_pair_count": 1770,
   "fresh_computation_seconds": 78.28404841606971,
   "source_hashes_recorded": 18,
-  "source_comparison": "Validated sources and tests match the final working tree exactly.",
+  "source_comparison": "The sources and tests checked on 29 October 2026 match validated_implementation_commit.",
   "historical_snapshot_byte_comparison": "Ten scientific artifacts and six reference images match pre-refactor HEAD byte for byte.",
   "environment": "Python 3.14.4 with the dependencies in requirements-lock.txt. The validation reused an environment whose installed packages had previously been checked against that lock file.",
   "baseline_commit": "4ffc5a8dc6710874930c073c38cb79cd5f666618",
-  "validated_implementation_commit": "3812be89e115e0501bdba475fa1ec8e6de2cad6e"
+  "validated_implementation_commit": "3812be89e115e0501bdba475fa1ec8e6de2cad6e",
+  "maintenance_check": {
+    "date": "2026-10-31",
+    "implementation_commit": "a041b7b16c4e029074ad0c8ade23ebf13d06ad2d",
+    "tests_passed": 50,
+    "executable_code_comparison": "Identical after excluding docstrings and normalizing three objective/gradient identifier renames.",
+    "saved_data_and_figures": "Byte-identical.",
+    "full_numerical_rerun": false
+  }
 }
