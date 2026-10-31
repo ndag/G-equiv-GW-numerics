@@ -1,4 +1,4 @@
-"""Exact-value and hierarchy tests for the invariant lower bounds."""
+"""Tests for the five p=2 lower bounds."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Integrity checks for the saved numerical snapshot."""
+"""Verify the integrity and completeness of the included numerical data."""
 
 from __future__ import annotations
 

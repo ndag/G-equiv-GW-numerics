@@ -1,24 +1,11 @@
-"""Exact p=2 invariant lower bounds for finite uniform isometric actions.
+"""The five p=2 lower bounds for finite spaces with isometric G-actions.
 
-The routines in this module implement the five bounds used in the manuscript:
+The spaces must have the same number of points and uniform measures. Each
+action is supplied as one permutation per group element.
 
-    FLB^G, SLB^G, TLB^G, SLB^{G^2}, TLB^{G^2}.
-
-They are specialized to the setting of the planar-curve experiment:
-
-* finite spaces of the same cardinality;
-* uniform probability measures;
-* a finite group action supplied as point permutations;
-* isometric actions;
-* p=2.
-
-For isometric actions, the manuscript proves
-
-    FLB^G = FLB,  SLB^G = SLB,  TLB^G = TLB.
-
-The two G^2 bounds are evaluated through the equivalent orbit-profile
-formulation.  All optimal-transport problems below are linear programs between
-equally weighted empirical measures, so each is solved by a linear sum assignment.
+The bounds are FLB^G, SLB^G, TLB^G, SLB^{G x G}, and TLB^{G x G}. For
+isometric actions, the first three equal the standard GW lower bounds.
+Transport costs are computed by sorting or linear assignment.
 """
 
 from __future__ import annotations
@@ -50,7 +37,7 @@ def _validate_action(
     *,
     tolerance: float = 1e-10,
 ) -> tuple[np.ndarray, ...]:
-    """Validate a finite action listed as one permutation per group element."""
+    """Check the identity, permutations, and isometry of a listed action."""
     n = len(distance)
     permutations = tuple(np.asarray(permutation, dtype=int) for permutation in action)
     if not permutations:
@@ -141,11 +128,10 @@ def tlb_g_p2(distance_x: np.ndarray, distance_y: np.ndarray) -> float:
 def orbit_profiles(
     distance: np.ndarray, action: Sequence[np.ndarray]
 ) -> np.ndarray:
-    """Return Omega_X^G(x,x') as an (n,n,|G|) array.
+    """Return d(x, alpha(g,x')) with shape (n,n,|G|).
 
-    The group coordinates carry normalized Haar measure.  Thus the squared
-    L2(G) ground cost between two returned profile vectors is the mean squared
-    coordinate difference.
+    Coordinates follow the supplied group order. Squared differences are
+    averaged over the group.
     """
     matrix = _validate_distance(distance)
     permutations = _validate_action(matrix, action)
@@ -165,7 +151,7 @@ def slb_g2_p2(
     action_x: Sequence[np.ndarray],
     action_y: Sequence[np.ndarray],
 ) -> float:
-    """Compute SLB_2^{G^2} through global orbit-profile transport."""
+    """Compute SLB_2^{G x G} by assignment on ordered point pairs."""
     profiles_x = orbit_profiles(distance_x, action_x)
     profiles_y = orbit_profiles(distance_y, action_y)
     if profiles_x.shape != profiles_y.shape:
@@ -197,7 +183,7 @@ def tlb_g2_p2(
     action_x: Sequence[np.ndarray],
     action_y: Sequence[np.ndarray],
 ) -> float:
-    """Compute TLB_2^{G^2} through nested orbit-profile transport."""
+    """Compute TLB_2^{G x G} by inner and outer assignments."""
     profiles_x = orbit_profiles(distance_x, action_x)
     profiles_y = orbit_profiles(distance_y, action_y)
     if profiles_x.shape != profiles_y.shape:
@@ -213,8 +199,7 @@ def all_invariant_lower_bounds_p2(
     action_y: Sequence[np.ndarray],
 ) -> dict[str, float]:
     """Return all five manuscript lower bounds for one pair of spaces."""
-    # Validate the isometric actions even though the first three formulas only
-    # display the underlying distance matrices.
+    # These formulas require isometric actions.
     _validate_action(_validate_distance(distance_x), action_x)
     _validate_action(_validate_distance(distance_y), action_y)
     return {

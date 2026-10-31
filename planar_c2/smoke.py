@@ -1,4 +1,4 @@
-"""Small solver controls used by the reproduction command."""
+"""Run small solver checks for the reproduction command."""
 
 def smoke_check() -> dict[str, float | str]:
     import numpy as np

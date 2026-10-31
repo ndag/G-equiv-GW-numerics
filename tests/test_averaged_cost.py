@@ -1,7 +1,7 @@
-"""Independent tensor and solver checks for unrestricted averaged-cost C2-GW.
+"""Checks for averaged-cost C2-GW over all uniform couplings.
 
-The dense costs below deliberately use all four group-coordinate pairs.  The
-nonisometric examples prevent an isometry-only simplification from passing.
+The dense test costs use all four action pairs. Nonisometric examples detect
+simplifications that are valid only for isometric actions.
 """
 
 from __future__ import annotations
@@ -20,8 +20,8 @@ from planar_c2.averaged_cost import (
     exact_quadratic_step,
     _ordinary_uniform_oracle,
     solve_averaged_c2_gw,
-    zgw_gradient,
-    zgw_squared_objective,
+    averaged_cost_gradient,
+    averaged_squared_objective,
 )
 
 
@@ -120,7 +120,7 @@ def test_averaged_objective_matches_literal_tensor_and_projected_coupling() -> N
     averaged = average_coupling(coupling, action_x, action_y)
     assert np.max(abs(coupling - averaged)) > 1e-3
     np.testing.assert_allclose(
-        zgw_squared_objective(profiles_x, profiles_y, coupling),
+        averaged_squared_objective(profiles_x, profiles_y, coupling),
         literal_objective,
         atol=2e-15,
         rtol=2e-14,
@@ -132,7 +132,7 @@ def test_averaged_objective_matches_literal_tensor_and_projected_coupling() -> N
         rtol=2e-14,
     )
     np.testing.assert_allclose(
-        zgw_squared_objective(profiles_x, profiles_y, averaged),
+        averaged_squared_objective(profiles_x, profiles_y, averaged),
         literal_objective,
         atol=2e-15,
         rtol=2e-14,
@@ -177,7 +177,7 @@ def test_general_nonsymmetric_profile_objective_matches_dense_tensor() -> None:
     coupling /= coupling.sum()
     assert not np.allclose(profiles_x, profiles_x.swapaxes(1, 2))
     np.testing.assert_allclose(
-        zgw_squared_objective(profiles_x, profiles_y, coupling),
+        averaged_squared_objective(profiles_x, profiles_y, coupling),
         _dense_profile_objective(profiles_x, profiles_y, coupling),
         atol=2e-14,
         rtol=2e-14,
@@ -203,13 +203,13 @@ def test_full_gradient_matches_nonsymmetric_finite_differences(
             profiles_x, profiles_y, coupling - epsilon * direction
         )
     ) / (2.0 * epsilon)
-    analytic = float(np.sum(zgw_gradient(profiles_x, profiles_y, coupling) * direction))
+    analytic = float(np.sum(averaged_cost_gradient(profiles_x, profiles_y, coupling) * direction))
     np.testing.assert_allclose(analytic, numerical, atol=3e-9, rtol=3e-9)
 
 
 def test_gradient_of_literal_averaged_cost_is_invariant() -> None:
     distance_x, distance_y, action_x, action_y, coupling = _nonisometric_example()
-    gradient = zgw_gradient(
+    gradient = averaged_cost_gradient(
         c2_profile_matrices(distance_x, action_x),
         c2_profile_matrices(distance_y, action_y),
         coupling,
@@ -340,7 +340,7 @@ def test_solver_returns_raw_noninvariant_iterate_without_final_averaging(monkeyp
         raise AssertionError("the optimizer must not average its output")
 
     def return_raw(profiles_x, profiles_y, initial, config):
-        objective = zgw_squared_objective(profiles_x, profiles_y, raw)
+        objective = averaged_squared_objective(profiles_x, profiles_y, raw)
         return objective, raw.copy(), 0.0, [objective]
 
     monkeypatch.setattr(averaged_solver, "average_coupling", forbidden_projection)

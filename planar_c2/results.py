@@ -86,7 +86,7 @@ def validate_matrix(key: str, matrix: np.ndarray) -> None:
 
 
 def classical_mds(matrix: np.ndarray) -> tuple[np.ndarray, float]:
-    """Return the first two classical-MDS coordinates and positive inertia."""
+    """Return two classical-MDS coordinates and their fraction of positive inertia."""
     size = len(matrix)
     centering = np.eye(size) - np.ones((size, size)) / size
     gram = -0.5 * centering @ (matrix**2) @ centering
@@ -102,7 +102,7 @@ def classical_mds(matrix: np.ndarray) -> tuple[np.ndarray, float]:
 
 
 def class_predictions(matrix: np.ndarray, objects: list[dict], held_out: bool) -> list[str]:
-    """Saved protocol: mean of the three closest references in each class."""
+    """Predict the class with the smallest mean distance to its three closest references."""
     predictions = []
     for query_index, query in enumerate(objects):
         scores = []
@@ -120,7 +120,7 @@ def class_predictions(matrix: np.ndarray, objects: list[dict], held_out: bool) -
                 "The saved classification reference count is inconsistent.",
             )
             scores.append(float(np.mean(np.sort(candidates)[:3])))
-        # np.argmin retains the saved action order for exact score ties.
+        # np.argmin selects the first minimum, so exact ties follow ACTION_KEYS.
         predictions.append(ACTION_KEYS[int(np.argmin(scores))])
     return predictions
 

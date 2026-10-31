@@ -86,17 +86,16 @@ def c2_scalar_features(
     distance: np.ndarray,
     action: np.ndarray | Sequence[np.ndarray],
 ) -> dict[str, np.ndarray]:
-    """Return four scalar contractions of every ordered orbit profile.
+    """Return four scalar functions of each ordered point pair.
 
     If ``a=d(x,x')`` and ``b=d(x,sx')``, the returned ``(n,n)`` arrays are
 
     ``orbit_mean``
-        ``(a+b)/2``.  This is the trivial Fourier component (and the Haar
-        mean) because distance profiles are nonnegative.
+        ``(a+b)/2``, the Haar mean.
     ``orbit_rms``
         ``sqrt((a**2+b**2)/2)``, the normalized Haar L2 norm.
     ``fourier_sign``
-        ``abs(a-b)/2``, the norm of the sign-isotypic Fourier component.
+        ``abs(a-b)/2``, the magnitude of the nontrivial Fourier coefficient.
     ``quotient_min``
         ``min(a,b)/sqrt(2)``.  The ``sqrt(2)`` makes the minimum contraction
         1-Lipschitz for normalized Haar L2 at order two.
@@ -118,12 +117,9 @@ def c2_scalar_features(
 
 
 def exact_uniform_w2_1d(left: np.ndarray, right: np.ndarray) -> float:
-    """Exact W2 distance between two uniform empirical measures on R.
+    """Compute W2 between uniform empirical measures on the real line.
 
-    The samples may have different cardinalities.  Sorting gives their
-    quantile functions; a two-pointer integration computes the exact
-    piecewise-constant quantile integral.  No entropic regularization or
-    numerical optimal-transport iteration is used.
+    Uses sorted quantile functions and allows different sample counts.
     """
 
     x = np.sort(np.asarray(left, dtype=float).ravel())
@@ -133,8 +129,7 @@ def exact_uniform_w2_1d(left: np.ndarray, right: np.ndarray) -> float:
     if not np.all(np.isfinite(x)) or not np.all(np.isfinite(y)):
         raise ValueError("samples must contain only finite values")
 
-    # This common case is both exact and substantially faster for the
-    # experiment's equally sized profile distributions.
+    # Equal sample counts reduce the quantile integral to a mean.
     if len(x) == len(y):
         return math.sqrt(max(0.0, float(np.mean((x - y) ** 2))))
 
@@ -174,7 +169,7 @@ def scalar_quantile_bound_p2(
     action_y: np.ndarray | Sequence[np.ndarray],
     feature: str,
 ) -> float:
-    """Return the exact contracted CSLB at order two for one scalar feature."""
+    """Compute the scalar lower bound at p=2 for the selected feature."""
 
     if feature not in FEATURE_KEYS:
         raise ValueError(f"feature must be one of {FEATURE_KEYS}")
@@ -193,13 +188,13 @@ def fourier_mean_sign_quantile_bound_p2(
 
     Let ``u=(a+b)/2`` and ``v=abs(a-b)/2``.  The map
     ``(a,b) -> (u,v)`` is 1-Lipschitz from normalized Haar L2 into Euclidean
-    two-space (Parseval plus ``||r|-|s|| <= |r-s|``).  For any joint coupling,
+    space R^2 (Parseval plus ``||r|-|s|| <= |r-s|``).  For any joint coupling,
     its squared cost is at least the sum of the two optimal marginal squared
     costs.  Therefore
 
     ``0.5 * sqrt(W2(u_X,u_Y)**2 + W2(v_X,v_Y)**2)``
 
-    is a rigorous lower bound for the full orbit-profile SLB and hence for
+    is a lower bound for the full orbit-profile SLB and hence for
     ``C2``-GW.
     """
 
@@ -268,9 +263,9 @@ def distance_change_slb_p2(
         ((a_{X,s})_\#\mu_X^{\otimes2},
          (a_{Y,s})_\#\mu_Y^{\otimes2}).
 
-    It is computed exactly by sorting.  For ``C2`` this equals the existing
+    It is computed exactly by sorting.  For ``C2`` this equals the
     sign-Fourier magnitude bound because both signed laws are symmetric.
-    Moreover ``B_{2,s} <= SLB_2^{C2^2}``.
+    Moreover ``B_{2,s} <= SLB_2^{C2 x C2}``.
     """
 
     values_x = c2_distance_change_values(distance_x, action_x)
@@ -292,7 +287,7 @@ def distance_change_flb_p2(
         ((r_{X,s,2})_\#\mu_X,(r_{Y,s,2})_\#\mu_Y).
 
     It is a direct lower bound for ``C2``-GW.  This does not imply
-    that it is bounded by the full orbit-profile ``SLB^{C2^2}``.
+    that it is bounded by the full orbit-profile ``SLB^{C2 x C2}``.
     """
 
     radii_x = c2_distance_change_radii_p2(distance_x, action_x)
@@ -401,7 +396,7 @@ def all_exact_scalar_bounds_p2(
     *,
     include_quotient: bool = True,
 ) -> dict[str, float]:
-    """Convenience wrapper returning every exact scalar bound in this module."""
+    """Return the scalar-feature, combined Fourier, and optional quotient bounds."""
 
     output = {
         feature: scalar_quantile_bound_p2(

@@ -24,7 +24,7 @@ TITLES = (
 )
 
 def load_saved_ellipse(input_dir: Path):
-    """Check the saved saved run and reproduce base 0 without writes."""
+    """Validate the saved metadata and regenerate the first ellipse in memory."""
     results_path = input_dir / "results.json"
     manifest_path = input_dir / "objects.csv"
     with results_path.open(encoding="utf-8") as handle:

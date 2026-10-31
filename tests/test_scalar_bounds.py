@@ -1,4 +1,4 @@
-"""Focused tests for the exact scalar C2 orbit-profile lower bounds."""
+"""Tests for scalar C2 lower bounds."""
 
 from __future__ import annotations
 

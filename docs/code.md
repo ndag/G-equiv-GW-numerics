@@ -36,10 +36,9 @@ its marginals and objective before saving it.
 | `smoke` | Runs small solver controls |
 | `reproduce` | Coordinates integrity checks, computations, figure generation, table export, and tests |
 
-The root `reproduce.py` calls `planar_c2.reproduce.main`. The table exporter and
-figure builder import their numerical reporting functions from `results`;
-neither dynamically loads a plotting script. Inputs come from `data/planar-c2/`
-or a specified numerical output directory. Generated outputs go under `runs/`.
+The root `reproduce.py` calls `planar_c2.reproduce.main`. Reporting modules read
+from `data/planar-c2/` or a specified numerical output directory and write
+generated files under `runs/`.
 
 ## Tests and saved data
 
@@ -48,7 +47,6 @@ cost, line search, solver controls, curve actions, lower bounds, interval
 calculations, saved-data integrity, and reproduction commands. The root
 `--check` command runs the suite.
 
-`data/planar-c2/` contains the ten saved scientific artifacts and their manifest.
-`figures/planar-c2/` contains reference images only. The numerical snapshot's
-original source hashes are preserved; current source changes belong to Git
-history and a separate validation record.
+`data/planar-c2/` contains the ten numerical files and their manifest;
+`figures/planar-c2/` contains the reference images. Provenance and validation
+records are in `docs/`.

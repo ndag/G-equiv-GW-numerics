@@ -86,7 +86,7 @@ def independent_diagnostics(
     dx: np.ndarray, dy: np.ndarray, sx: np.ndarray, sy: np.ndarray,
     distance: float, information: dict[str, Any], tolerance: float, expected_starts: int,
 ) -> tuple[dict[str, float], np.ndarray]:
-    """Recompute the Haar-averaged objective directly at the raw output plan."""
+    """Recompute the Haar-averaged objective from the returned coupling."""
     coupling = np.asarray(information["coupling"], dtype=float)
     if coupling.shape != (len(dx), len(dy)) or not np.all(np.isfinite(coupling)):
         raise ValueError("Solver returned a coupling with invalid shape or values")

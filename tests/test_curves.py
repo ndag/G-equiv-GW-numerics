@@ -1,4 +1,4 @@
-"""Mechanism tests for the planar C2 curve benchmark."""
+"""Tests for curve generation and C2-equivariant GW matrices."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from planar_c2 import gw as shared_solver
 from planar_c2.averaged_cost import (
     c2_profile_matrices,
     solve_averaged_c2_gw,
-    zgw_squared_objective,
+    averaged_squared_objective,
 )
 from planar_c2.gw import compute_distance_matrices, solve_ordinary_gw
 
@@ -117,7 +117,7 @@ def test_matrix_pipeline_uses_only_ordinary_starts_and_emits_every_raw_plan(monk
         assert info["number_of_starts"] == 2 + config.random_restarts
         np.testing.assert_allclose(coupling.sum(axis=0), 1.0 / 16.0, atol=2e-14)
         np.testing.assert_allclose(coupling.sum(axis=1), 1.0 / 16.0, atol=2e-14)
-        objective = zgw_squared_objective(
+        objective = averaged_squared_objective(
             c2_profile_matrices(bx.distance, bx.actions[left.action]),
             c2_profile_matrices(by.distance, by.actions[right.action]), coupling,
         )

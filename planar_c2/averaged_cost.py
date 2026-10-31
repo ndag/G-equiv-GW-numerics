@@ -1,9 +1,6 @@
-"""C2-GW through the Haar-averaged, vector-valued Z-GW cost.
+"""Frank-Wolfe solver for C2-equivariant GW at p=2.
 
-The optimizer works on ordinary uniform couplings, without imposing invariance
-or averaging its iterates. Four kernel coordinates encode the (g,g') average.
-Initializations, assignment vertices, iterates, and the returned coupling all
-belong to the ordinary transport polytope. No group projection is performed.
+Minimize the Haar-averaged squared distortion over ordinary uniform couplings.
 """
 
 from __future__ import annotations
@@ -38,7 +35,11 @@ def average_coupling(
 
 
 def c2_profile_matrices(distance: np.ndarray, action: np.ndarray) -> np.ndarray:
-    """Return the four T_X^{C2} coordinates: (e,e), (e,g), (g,e), (g,g)."""
+    """Return the four distance matrices used in the Haar average.
+
+    For generator permutation p = action, their entries are distance[i,j],
+    distance[i,p[j]], distance[p[i],j], and distance[p[i],p[j]], in that order.
+    """
     distance = np.asarray(distance, dtype=float)
     if distance.ndim != 2 or distance.shape[0] != distance.shape[1]:
         raise ValueError("the distance matrix must be square")
@@ -50,10 +51,10 @@ def c2_profile_matrices(distance: np.ndarray, action: np.ndarray) -> np.ndarray:
     )
 
 
-def _raw_zgw_objective(
+def _raw_averaged_squared_objective(
     source_profiles: np.ndarray, target_profiles: np.ndarray, coupling: np.ndarray
 ) -> float:
-    """Homogeneous quadratic formula, also valid for signed directions."""
+    """Evaluate the quadratic objective for a coupling or a signed search direction."""
     source_mass = coupling.sum(axis=1)
     target_mass = coupling.sum(axis=0)
     constant = (
@@ -65,21 +66,25 @@ def _raw_zgw_objective(
     return float(constant - 2.0 * cross)
 
 
-def zgw_squared_objective(
+def averaged_squared_objective(
     source_profiles: np.ndarray, target_profiles: np.ndarray, coupling: np.ndarray
 ) -> float:
-    """Squared distortion, using the normalized Euclidean norm on coordinates."""
-    value = _raw_zgw_objective(source_profiles, target_profiles, coupling)
+    """Evaluate the Haar-averaged squared distortion at the supplied coupling."""
+    value = _raw_averaged_squared_objective(source_profiles, target_profiles, coupling)
     if value < -1e-9:
         raise ArithmeticError("negative squared distortion beyond roundoff")
-    # Match the existing solver's treatment of cancellation at zero.
+    # Treat cancellation errors near zero as zero.
     return 0.0 if abs(value) < 1e-12 else max(0.0, value)
 
 
-def zgw_gradient(
+def averaged_cost_gradient(
     source_profiles: np.ndarray, target_profiles: np.ndarray, coupling: np.ndarray
 ) -> np.ndarray:
-    """Full gradient; individual profile-coordinate kernels need not be symmetric."""
+    """Differentiate the averaged squared distortion.
+
+    The transformed distance matrices may be asymmetric, so both matrix
+    orientations contribute to the gradient.
+    """
     source_squared = source_profiles**2
     target_squared = target_profiles**2
     source_term = (
@@ -101,15 +106,15 @@ def exact_quadratic_step(
     coupling: np.ndarray,
     delta: np.ndarray,
 ) -> float:
-    """Minimize the Z-GW quadratic along a feasible segment."""
-    linear = float(np.sum(zgw_gradient(source_profiles, target_profiles, coupling) * delta))
-    quadratic = _raw_zgw_objective(source_profiles, target_profiles, delta)
+    """Minimize the objective along coupling + step * delta, for 0 <= step <= 1."""
+    linear = float(np.sum(averaged_cost_gradient(source_profiles, target_profiles, coupling) * delta))
+    quadratic = _raw_averaged_squared_objective(source_profiles, target_profiles, delta)
     candidates = [0.0, 1.0]
     if quadratic > 1e-15:
         candidates.append(float(np.clip(-linear / (2.0 * quadratic), 0.0, 1.0)))
     return min(
         candidates,
-        key=lambda step: zgw_squared_objective(
+        key=lambda step: averaged_squared_objective(
             source_profiles, target_profiles, coupling + step * delta
         ),
     )
@@ -129,9 +134,9 @@ def _frank_wolfe(
     config: SolverConfig,
 ) -> tuple[float, np.ndarray, float, list[float]]:
     coupling = initial.copy()
-    history = [zgw_squared_objective(source_profiles, target_profiles, coupling)]
+    history = [averaged_squared_objective(source_profiles, target_profiles, coupling)]
     for _ in range(config.max_iterations):
-        gradient = zgw_gradient(source_profiles, target_profiles, coupling)
+        gradient = averaged_cost_gradient(source_profiles, target_profiles, coupling)
         vertex = _ordinary_uniform_oracle(gradient)
         gap = max(0.0, float(np.sum(gradient * (coupling - vertex))))
         if gap <= config.tolerance:
@@ -141,8 +146,8 @@ def _frank_wolfe(
         if step <= 1e-14:
             break
         coupling += step * delta
-        history.append(zgw_squared_objective(source_profiles, target_profiles, coupling))
-    gradient = zgw_gradient(source_profiles, target_profiles, coupling)
+        history.append(averaged_squared_objective(source_profiles, target_profiles, coupling))
+    gradient = averaged_cost_gradient(source_profiles, target_profiles, coupling)
     gap = max(0.0, float(np.sum(gradient * (coupling - _ordinary_uniform_oracle(gradient)))))
     return history[-1], coupling, gap, history
 
@@ -154,10 +159,10 @@ def solve_averaged_c2_gw(
     target_action: np.ndarray,
     config: SolverConfig,
 ) -> tuple[float, dict]:
-    """Solve the averaged-cost formulation using unrestricted assignment oracles.
+    """Return the smallest value from multistart Frank-Wolfe optimization.
 
-    A multistart nonconvex solver returns a feasible upper bound, not a claim of
-    global optimality. The returned coupling is the raw optimizer iterate.
+    The result is a feasible upper bound. Diagnostics include the returned
+    coupling, objective, and Frank-Wolfe gap.
     """
     started = time.perf_counter()
     source_profiles = c2_profile_matrices(dx, source_action)
@@ -165,7 +170,7 @@ def solve_averaged_c2_gw(
     starts = ordinary_uniform_starts(dx, dy, config)
     solutions = [_frank_wolfe(source_profiles, target_profiles, start, config) for start in starts]
     objective, coupling, gap, history = min(solutions, key=lambda item: item[0])
-    recomputed = zgw_squared_objective(source_profiles, target_profiles, coupling)
+    recomputed = averaged_squared_objective(source_profiles, target_profiles, coupling)
     information = {
         "objective": float(objective),
         "coupling": coupling,

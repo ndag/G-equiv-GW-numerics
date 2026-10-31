@@ -43,8 +43,7 @@ def compute_lower_bound_matrices(output_dir: Path) -> tuple[dict[str, np.ndarray
         key: np.zeros((n_objects, n_objects), dtype=float) for key in METHOD_KEYS
     }
 
-    # The first three bounds depend only on the underlying metric in this
-    # isometric-action experiment. Cache the base-space computations.
+    # For isometric actions, the first three bounds depend only on the base curves.
     base_cache: dict[tuple[int, int], tuple[float, float, float]] = {}
     for left in range(len(bases)):
         for right in range(left, len(bases)):

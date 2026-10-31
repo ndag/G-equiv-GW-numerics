@@ -23,11 +23,9 @@ output coupling.
 | `certification-results.json` | Calculations using intervals between lower and upper bounds |
 | `CERTIFICATION_REPORT.md` | Report of the interval and classification calculations |
 
-`manifest.json` records the sizes and hashes of these ten files. The default
-reproduction command checks them before generating outputs. Source hashes
-inside `results.json` identify the original numerical run. They retain the
-original filenames, even though the source files have since been reorganized.
-Do not replace those hashes with hashes of the current implementation.
+`manifest.json` records the sizes and hashes of these ten files, which the
+default command verifies. The source hashes in `results.json` identify the
+original numerical run and are retained for provenance.
 
 ## Expected paper results
 
@@ -75,7 +73,7 @@ To run a builder separately, use these commands from the repository root:
 
 Add `--overwrite` to a figure command when replacing existing images. For a
 fresh numerical run, substitute its output directory for `data/planar-c2`.
-Builders read numerical inputs directly and do not require a copied source tree.
+The plotting modules read numerical inputs directly.
 
 ## Fresh computations
 

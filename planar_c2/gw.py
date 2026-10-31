@@ -113,7 +113,7 @@ def _finish(solutions: list[tuple[float, np.ndarray, float, list[float]]]) -> tu
 def ordinary_uniform_starts(
     dx: np.ndarray, dy: np.ndarray, config: SolverConfig
 ) -> list[np.ndarray]:
-    """Create generic feasible starts without consulting either group action."""
+    """Generate feasible initial couplings that do not depend on the group actions."""
     if dx.shape != dy.shape or dx.ndim != 2 or dx.shape[0] != dx.shape[1]:
         raise ValueError("this benchmark uses equal-cardinality square distance matrices")
     n = len(dx)
@@ -137,7 +137,7 @@ def ordinary_uniform_starts(
 def solve_ordinary_gw(
     dx: np.ndarray, dy: np.ndarray, config: SolverConfig
 ) -> tuple[float, dict]:
-    """Optimize standard GW from the shared initialization rule."""
+    """Run multistart Frank-Wolfe optimization for standard GW."""
     starts = ordinary_uniform_starts(dx, dy, config)
     solutions = [
         _frank_wolfe(dx, dy, start, _ordinary_oracle, config) for start in starts
@@ -155,10 +155,10 @@ def compute_distance_matrices(
     *,
     pair_callback=None,
 ) -> tuple[np.ndarray, np.ndarray, dict]:
-    """Compute independent ordinary-GW controls and averaged-cost action pairs.
+    """Compute standard GW and C2-equivariant GW matrices.
 
-    ``pair_callback(i, j, distance, information)`` receives every upper-triangle
-    action pair and its raw coupling before aggregate diagnostics.
+    pair_callback(i, j, distance, information) receives each unordered
+    off-diagonal pair and its coupling before aggregate diagnostics.
     """
     from .averaged_cost import solve_averaged_c2_gw
 

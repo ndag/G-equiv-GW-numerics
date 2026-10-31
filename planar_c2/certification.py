@@ -1,23 +1,14 @@
 #!/usr/bin/env python3
-"""Certify the saved synthetic C2 action-classification run.
+"""Check pairwise distance bounds and action classifications.
 
-The saved ``c2_gw`` matrix contains values of the Haar-averaged cost at raw
-ordinary uniform couplings, optimized over all such couplings. Consequently it
-is an entrywise *upper* bound U on the unknown
-global optimum.  The saved ``tlb_g2`` matrix is the exactly solved
-TLB_2^{C2^2}, hence an entrywise *lower* bound L.  This script checks
+The saved c2_gw matrix contains feasible upper bounds U from nonconvex
+optimization. The tlb_g2 matrix contains TLB_2^{C2 x C2} lower bounds L:
 
-    L_ij <= d^C2_GW(X_i, X_j) <= U_ij
+    L_ij <= d^C2_GW(X_i, X_j) <= U_ij.
 
-and propagates those intervals through two classification rules:
-
-1. 1-nearest-neighbour classification;
-2. the experiment's saved protocol: the mean of the three nearest references
-   in each class, followed by the class with the smallest mean.
-
-For either rule, if the upper score of one class is strictly smaller than the
-lower scores of every other class, its prediction is certified independently
-of which globally optimal C2-GW distances occur inside the intervals.
+A prediction is certified when its upper class score is smaller than every
+competing lower class score. Both 1-nearest-neighbour and the experiment's
+three-nearest-per-class mean rule are checked.
 """
 
 from __future__ import annotations
