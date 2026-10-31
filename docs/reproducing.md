@@ -118,13 +118,13 @@ Numerical libraries, assignment ties, or hardware can alter the trajectory of a
 nonconvex solver. Record numerical discrepancies rather than treating a matching
 random seed as proof of an identical optimum.
 
-## Versions
+## Version
 
-The original [v1.0.1 package](https://github.com/tnghianguyen/g-equiv-gw-numerics/tree/v1.0.1)
-retains its original paths and files. Its
-[verification record](verification-v1.0.1.json) describes that version. Current
-validation is recorded separately. The data under `data/planar-c2/` are the same
-numerical artifacts, with the original source hashes intact.
+The manuscript cites [v1.0.0](https://github.com/tnghianguyen/g-equiv-gw-numerics/tree/v1.0.0).
+Its code, saved data, reference figures, and instructions use the paths documented
+here. The original run's source hashes remain intact in `data/planar-c2/`.
+Completed checks are recorded in [validation.md](validation.md) and
+[verification.json](verification.json).
 
-Retain the version cited by a submitted paper. Any later numerical revision
-should have its own commit, tag, manifest, and validation record.
+Any later numerical revision should have its own commit, tag, manifest, and
+validation record.

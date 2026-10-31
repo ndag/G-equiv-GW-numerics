@@ -1,0 +1,23 @@
+{
+  "version": "v1.0.0",
+  "source_manuscript_commit": "3c3702bb31e99628c98a862c2d3a026fde88cef7",
+  "source_preparation_commit": "4ffc5a8dc6710874930c073c38cb79cd5f666618",
+  "validated_implementation_commit": "3812be89e115e0501bdba475fa1ec8e6de2cad6e",
+  "experiment": "planar-c2",
+  "formulation": "averaged_cost",
+  "optimization_domain": "all_couplings",
+  "final_averaging": false,
+  "scientific_data_unchanged": true,
+  "original_source_hashes_preserved": true,
+  "repository_url": "https://github.com/tnghianguyen/g-equiv-gw-numerics",
+  "version_url": "https://github.com/tnghianguyen/g-equiv-gw-numerics/tree/v1.0.0",
+  "access": "private",
+  "stage": "prepublication",
+  "citation_file": "CITATION.cff",
+  "paper_title": "The G-Equivariant Gromov-Wasserstein distance",
+  "paper_authors": [
+    "Facundo Mémoli",
+    "Tom Needham",
+    "Trung Nghia Nguyen"
+  ]
+}

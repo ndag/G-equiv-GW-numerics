@@ -1,6 +1,5 @@
 {
   "date": "2026-10-29",
-  "baseline_tag": "v1.0.1",
   "private_repository": true,
   "python": "3.14.4",
   "working_directory": "unrelated temporary directory",
@@ -119,5 +118,7 @@
   "source_hashes_recorded": 18,
   "source_comparison": "Validated sources and tests match the final working tree exactly.",
   "historical_snapshot_byte_comparison": "Ten scientific artifacts and six reference images match pre-refactor HEAD byte for byte.",
-  "environment": "Reused the independently verified pinned Python environment described in verification-v1.0.1.json."
+  "environment": "Python 3.14.4 with the dependencies in requirements-lock.txt. The validation reused an environment whose installed packages had previously been checked against that lock file.",
+  "baseline_commit": "4ffc5a8dc6710874930c073c38cb79cd5f666618",
+  "validated_implementation_commit": "3812be89e115e0501bdba475fa1ec8e6de2cad6e"
 }

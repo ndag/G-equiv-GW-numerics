@@ -21,7 +21,6 @@ arm64 system; figure generation and checks take additional time. Source hashes
 recorded by the fresh run identify the reorganized package. The original hashes
 inside the saved snapshot remain unchanged.
 
-[verification-current.json](verification-current.json) records the comparisons.
-The earlier frozen package has its own
-[verification record](verification-v1.0.1.json). These are implementation and
-reproduction checks; the nonconvex GW solver values remain feasible upper bounds.
+[verification.json](verification.json) records the comparisons and the commits
+used for validation. These are implementation and reproduction checks; the
+nonconvex GW solver values remain feasible upper bounds.

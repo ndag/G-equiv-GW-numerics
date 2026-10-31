@@ -111,11 +111,11 @@ tolerances.
 
 ## Version and citation
 
-The original package is preserved at
-[v1.0.1](https://github.com/tnghianguyen/g-equiv-gw-numerics/tree/v1.0.1).
-The code on `main` uses the layout above; the numerical data are unchanged.
-Source hashes inside saved results identify the original run and are retained.
+The paper uses [v1.0.0](https://github.com/tnghianguyen/g-equiv-gw-numerics/tree/v1.0.0),
+which includes the code, saved numerical data, reference figures, and reproduction
+instructions in the layout above.
 
 [CITATION.cff](CITATION.cff) contains citation metadata. The
-[provenance record](docs/provenance-v1.0.1.json) and
-[release notes](docs/releases.md) describe the frozen package.
+[provenance record](docs/provenance.json) identifies the original numerical run;
+its source hashes remain unchanged inside the saved results. See the
+[version notes](docs/releases.md) and [validation](docs/validation.md) for details.

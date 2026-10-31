@@ -1,33 +1,15 @@
 # Version notes
 
-## Development after v1.0.1
+## v1.0.0
 
-The repository was renamed to `g-equiv-gw-numerics` on 29 October 2026.
-Existing commits and version tags are unchanged.
+This is the private prepublication package cited by the manuscript. It includes
+the organized implementation, locked dependencies, synthetic data, saved
+results, reference figures, tests, and commands for Table 1 and Figures 4–8.
 
-The implementation now lives in `planar_c2/`, with tests, saved data, reference
-figures, and documentation in separate directories. Unused experiment drivers
-and duplicate plotting/report code were removed. The reproduction commands
-still generate Table 1 and Figures 4–8 from the same numerical snapshot.
+The numerical data derive from manuscript commit
+`3c3702bb31e99628c98a862c2d3a026fde88cef7`. Reorganizing the code and documentation
+did not change the ten scientific artifacts or six reference images.
+[provenance.json](provenance.json) records the source commits, and
+[validation.md](validation.md) records the completed reproduction checks.
 
-The ten scientific artifacts and reference images are unchanged. Original
-source hashes remain inside the saved results. Fresh computations record hashes
-of the current package. See [validation.md](validation.md) for the checks on the
-reorganized implementation.
-
-## v1.0.1
-
-Frozen commit: `4ffc5a8dc6710874930c073c38cb79cd5f666618`.
-
-Added the root reproduction command, Table 1 export, complete dependency lock,
-paper-to-file map, citation metadata, and independent full-run validation.
-The original directory structure and instructions remain at this tag.
-
-The dataset derives from manuscript commit
-`3c3702bb31e99628c98a862c2d3a026fde88cef7`. The preparation record and validation
-are preserved in [provenance-v1.0.1.json](provenance-v1.0.1.json) and
-[verification-v1.0.1.json](verification-v1.0.1.json).
-
-The repository remains private while the manuscript is in preparation. The
-authors will select a distribution license and archival destination before
-public release.
+The repository remains private while the manuscript is in preparation.
