@@ -214,6 +214,9 @@ def action_and_family_handles() -> list[Line2D]:
         )
         for action in ACTION_KEYS
     ] + [
+        # Keep action colors in the left two columns and curve families on the right.
+        Line2D([], [], linestyle="", color="none", label=" "),
+    ] + [
         Line2D(
             [], [], marker=FAMILY_MARKERS[family], linestyle="", color="#555555",
             label=FAMILY_NAMES[family], markersize=6,
