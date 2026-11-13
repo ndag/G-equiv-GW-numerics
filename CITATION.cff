@@ -10,8 +10,8 @@ authors:
     given-names: "Tom"
   - family-names: "Nguyen"
     given-names: "Trung Nghia"
-repository-code: "https://github.com/tnghianguyen/g-equiv-gw-numerics"
-url: "https://github.com/tnghianguyen/g-equiv-gw-numerics/tree/v1.0.0"
+repository-code: "https://github.com/ndag/G-equiv-GW-numerics"
+url: "https://github.com/ndag/G-equiv-GW-numerics/tree/v1.0.0"
 abstract: "Code, synthetic data, saved numerical results, and scripts for reproducing the planar C2 experiments in the accompanying manuscript."
 keywords:
   - Gromov-Wasserstein distance

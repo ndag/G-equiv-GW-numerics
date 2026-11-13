@@ -20,8 +20,8 @@ fixed in [requirements-lock.txt](requirements-lock.txt).
 With access to this private repository, run:
 
 ```sh
-git clone https://github.com/tnghianguyen/g-equiv-gw-numerics.git
-cd g-equiv-gw-numerics
+git clone https://github.com/ndag/G-equiv-GW-numerics.git
+cd G-equiv-GW-numerics
 python3.14 -m venv .venv
 .venv/bin/python -m pip install -r requirements-lock.txt
 .venv/bin/python reproduce.py
@@ -111,7 +111,7 @@ tolerances.
 
 ## Version and citation
 
-The paper uses [v1.0.0](https://github.com/tnghianguyen/g-equiv-gw-numerics/tree/v1.0.0),
+The paper uses [v1.0.0](https://github.com/ndag/G-equiv-GW-numerics/tree/v1.0.0),
 which includes the code, saved numerical data, reference figures, and reproduction
 instructions in the layout above.
 

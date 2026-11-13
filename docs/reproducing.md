@@ -118,7 +118,7 @@ random seed as proof of an identical optimum.
 
 ## Version
 
-The manuscript cites [v1.0.0](https://github.com/tnghianguyen/g-equiv-gw-numerics/tree/v1.0.0).
+The manuscript cites [v1.0.0](https://github.com/ndag/G-equiv-GW-numerics/tree/v1.0.0).
 Its code, saved data, reference figures, and instructions use the paths documented
 here. The original run's source hashes remain intact in `data/planar-c2/`.
 Completed checks are recorded in [validation.md](validation.md) and
