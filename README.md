@@ -1,6 +1,6 @@
 # The G-Equivariant Gromov-Wasserstein distance
 
-Numerical code and data accompanying the paper by
+Numerical code and data accompanying [the paper](https://arxiv.org/abs/2612.13644) by
 **Facundo Mémoli, Tom Needham, and Trung Nghia Nguyen**.
 
 The experiment compares twenty planar curves, each equipped with three
