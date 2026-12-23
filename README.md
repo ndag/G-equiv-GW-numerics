@@ -8,7 +8,6 @@ specified $C_2$-actions. The resulting sixty spaces give 1,770 pairwise
 comparisons. This repository includes the synthetic data, numerical results,
 and scripts for Table 1 and Figures 4–8 of the manuscript.
 
-**Status:** private while the manuscript is in preparation.
 
 [Getting started](#getting-started) · [Running the experiment](#running-the-experiment) · [Paper results](#paper-results) · [Code layout](#code-layout)
 
